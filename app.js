@@ -1,162 +1,103 @@
-document.addEventListener("DOMContentLoaded", () => {
-    loadProducts();
-    loadHappyCustomers();
-});
-
-// --- 1. Load Products ---
-async function loadProducts() {
-    try {
-        const response = await fetch('/api/products');
-        const data = await response.json();
-        const container = document.getElementById('products-container');
-        container.innerHTML = '';
-
-        if (!data.catalog || data.catalog.length === 0) {
-            container.innerHTML = '<p style="text-align:center; width:100%;">No products found.</p>';
-            return;
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گلگت بلتستان آرگینک پوائنٹ</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
         }
 
-        data.catalog.forEach(product => {
-            const imgSrc = product.image || 'https://via.placeholder.com/300x200?text=GB+Organic+Point';
-            
-            let displayPrice = "Out of Stock";
-            if (product.packPrices && Object.keys(product.packPrices).length > 0) {
-                const prices = Object.values(product.packPrices);
-                const minPrice = Math.min(...prices);
-                displayPrice = Rs. ${minPrice};
-            }
-
-            const card = document.createElement('div');
-            card.className = 'product-card';
-            card.innerHTML = `
-                <img src="${imgSrc}" alt="${product.name}" class="product-image">
-                <div class="product-info">
-                    <h3>${product.name}</h3>
-                    <p class="product-desc">${product.description || ''}</p>
-                    <div class="product-price">${displayPrice}</div>
-                    <button class="add-to-cart" onclick="addToCart(${product.id}, '${product.name}', ${displayPrice.replace('Rs. ', '')})">Add to Cart</button>
-                </div>
-            `;
-            container.appendChild(card);
-        });
-
-    } catch (error) {
-        console.error("Error loading products:", error);
-        document.getElementById('products-container').innerHTML = '<p style="text-align:center; width:100%; color:red;">Failed to load products. Please try again later.</p>';
-    }
-}
-
-// --- 2. Simple Cart Logic ---
-let cart = [];
-
-function addToCart(id, name, price) {
-    cart.push({ id, name, price });
-    alert(${name} added to cart!);
-    updateCartUI();
-}
-
-function updateCartUI() {
-    const cartBtn = document.getElementById('cartOpen');
-    cartBtn.innerText = Cart (${cart.length});
-}
-
-// Open/Close Cart
-document.getElementById('cartOpen').addEventListener('click', () => {
-    document.getElementById('cartModal').style.display = 'block';
-    const cartItemsDiv = document.getElementById('cartItems');
-    const totalDiv = document.getElementById('cartTotal');
-    
-    cartItemsDiv.innerHTML = '';
-    let total = 0;
-    
-    cart.forEach((item, index) => {
-        total += item.price;
-        cartItemsDiv.innerHTML += `<div style="display:flex; justify-content:space-between; margin-bottom:10px; border-bottom:1px solid #ccc; padding-bottom:5px;">
-            <span>${item.name}</span>
-            <span>Rs. ${item.price}</span>
-        </div>`;
-    });
-    
-    totalDiv.innerText = Total: Rs. ${total};
-});
-
-document.getElementById('closeCart').addEventListener('click', () => {
-    document.getElementById('cartModal').style.display = 'none';
-});
-
-// Checkout via WhatsApp
-document.getElementById('checkoutBtn').addEventListener('click', () => {
-    if (cart.length === 0) {
-        alert("Your cart is empty!");
-        return;
-    }
-    let message = "Assalam o Alaikum, I want to order:\n";
-    let total = 0;
-    cart.forEach(item => {
-        message += - ${item.name} (Rs. ${item.price})\n;
-        total += item.price;
-    });
-    message += \nTotal: Rs. ${total};
-    
-    const phone = "923000000000"; // 👈 APNA WHATSAPP NUMBER YAHAN DALEIN (Bina + ke)
-    window.open(https://wa.me/${phone}?text=${encodeURIComponent(message)}, '_blank');
-});
-
-// --- 3. Happy Customers Sticker Logic ---
-async function loadHappyCustomers() {
-    try {
-        const cartContainer = document.querySelector('.cart-container');
-        if (!cartContainer) return;
-
-        const box = document.createElement('div');
-        box.id = 'happyCustomerSticker';
-        box.innerHTML = `
-            <span aria-hidden="true" style="font-size: 16px; color: #d13c3c;">♥️</span>
-            <span class="hc-copy">
-                <span class="hc-label">HAPPY CUSTOMERS</span>
-                <span class="hc-number" id="happyCustomerCount">1,890</span>
-            </span>
-            <button type="button" id="happyCustomerPlus" title="Admin: add one happy customer">+</button>
-        `;
-        cartContainer.appendChild(box);
-
-        const number = document.getElementById('happyCustomerCount');
-        const plus = document.getElementById('happyCustomerPlus');
-
-        const res = await fetch('/api/happy-customers');
-        if (res.ok) {
-            const data = await res.json();
-            number.textContent = Number(data.count).toLocaleString('en-US');
+        /* Header Style */
+        header {
+            background-color: #17452f;
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
         }
 
-        plus.addEventListener('click', async () => {
-            const password = prompt('Admin password to increase Happy Customer counter:');
-            if (!password) return;
-            plus.disabled = true;
-            try {
-                const login = await fetch('/api/admin/login', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ password })
-                });
-                if (!login.ok) throw new Error('Incorrect admin password.');
-                const auth = await login.json();
-                
-                const result = await fetch('/api/admin/happy-customers/increment', {
-                    method: 'POST',
-                    headers: { 'Authorization': 'Bearer ' + auth.token }
-                });
-                const data = await result.json();
-                if (!result.ok) throw new Error(data.error || 'Could not update counter.');
-                
-                number.textContent = Number(data.count).toLocaleString('en-US');
-            } catch (e) {
-                alert(e.message || 'Counter update failed.');
-            } finally {
-                plus.disabled = false;
-            }
-        });
-    } catch (err) {
-        console.error("Sticker error:", err);
-    }
-}
+        /* Products Container (Yahan JS data dalega) */
+        #products-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        /* Product Card Design */
+        .product-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            width: 300px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #333;
+        }
+
+        .product-description {
+            font-size: 14px;
+            color: #666;
+            margin-top: 10px;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .product-prices {
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #17452f;
+        }
+
+        /* Happy Customer Sticker */
+        .happy-customer-sticker {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <h1>GILGIT BALTISTAN ORGANIC POINT</h1>
+    </header>
+
+    <!-- Products Section -->
+    <div id="products-container"></div>
+
+    <!-- Happy Customer Sticker -->
+    <div class="happy-customer-sticker">
+        ⭐ 1000+ Happy Customers!
+    </div>
+
+    <!-- JavaScript File Link -->
+    <script src="app.js"></script>
+</body>
+</html>
