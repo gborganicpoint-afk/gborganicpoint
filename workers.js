@@ -73,7 +73,7 @@ export default {
       { id: 60, name: "Wild Honey", category: "Honey", packPrices: { "500": 2300, "1000": 4000 }, rateBasisQty: 1000, rateBasisUnit: "g", image: "/images/wild-honey.jpg", alt: "Wild Honey" },
       { id: 61, name: "Himalayan Honey", category: "Honey", packPrices: { "500": 2900 }, rateBasisQty: 500, rateBasisUnit: "g", image: "/images/himalayan-honey.jpg", alt: "Himalayan Honey" },
       { id: 62, name: "Kelawo", category: "Dried Fruit", packPrices: { "1000": 1800 }, rateBasisQty: 1000, rateBasisUnit: "g", image: "/images/kelawo.jpg", alt: "Kelawo" },
-      { id: 63, name: "Himalayan Yak Desi Ghee (Kilao Special)", category: "Desi Ghee", packPrices: { "500": 1800, "1000": 3500 }, rateBasisQty: 1000, rateBasisUnit: "g", description: "گلگت بلتستان کے بلند و بالا پہاڑوں پر پائے جانے والے خالص یاک (Yak) کے دودھ سے تیار کردہ روایتی گھی۔", use: "روزانہ ایک سے دو چمچ استعمال کریں۔", benefits: "سردی میں جسم کو گرم رکھتا ہے اور توانائی فراہم کرتا ہے۔", image: "/images/yak-ghee.jpg", alt: "Himalayan Yak Desi Ghee" }
+      { id: 63, name: "Himalayan Yak Desi Ghee (Kilawo Special)", category: "Desi Ghee", packPrices: { "500": 1800, "1000": 3500 }, rateBasisQty: 1000, rateBasisUnit: "g", description: "گلگت بلتستان کے بلند و بالا پہاڑوں پر پائے جانے والے خالص یاک (Yak) کے دودھ سے تیار کردہ روایتی گھی۔", use: "روزانہ ایک سے دو چمچ استعمال کریں۔", benefits: "سردی میں جسم کو گرم رکھتا ہے اور توانائی فراہم کرتا ہے۔", image: "/images/yak-ghee.jpg", alt: "Himalayan Yak Desi Ghee" }
     ];
 
     const buildCatalog = async () => {
