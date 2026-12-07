@@ -1,185 +1,106 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GB Organic Point - Pure Organic Products</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f7f7f2;color:#222}
-header{background:#2e7d32;color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
-.logo{display:flex;align-items:center;gap:10px}
-.logo img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff}
-.logo h1{font-size:20px;line-height:1}
-.logo p{font-size:12px;opacity:.9}
-.cart-btn{background:#fff;color:#2e7d32;border:0;padding:9px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
-.hero{position:relative;height:260px;overflow:hidden}
-.hero img{width:100%;height:100%;object-fit:cover}
-.hero-text{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;padding:30px 16px 16px}
-.hero-text h2{font-size:26px}
-.hero-text p{font-size:14px;margin-top:4px}
-.badges{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;background:#fff}
-.badge{background:#e8f5e9;color:#1b5e20;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:bold}
-.search-bar{padding:14px 16px;display:flex;gap:10px;flex-wrap:wrap;background:#fff}
-.search-bar input{flex:1;min-width:180px;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:15px}
-.search-bar select{padding:11px;border:1px solid #ddd;border-radius:8px;font-size:15px}
-.section-title{padding:18px 16px 0;font-size:20px}
-.products{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08);display:flex;flex-direction:column}
-.card img{width:100%;height:190px;object-fit:cover;background:#eee}
-.card-body{padding:14px;display:flex;flex-direction:column;gap:7px;flex:1}
-.card-body h3{font-size:17px}
-.cat{font-size:12px;color:#2e7d32;font-weight:bold;text-transform:uppercase}
-.desc{font-size:13px;color:#666;flex:1}
-.urdu{font-size:13px;color:#444;background:#fff8e1;padding:8px;border-radius:8px}
-.price{font-size:18px;font-weight:bold;color:#1b5e20}
-.pack{padding:9px;border:1px solid #ddd;border-radius:8px;font-size:14px;width:100%}
-.add{background:#2e7d32;color:#fff;border:0;padding:11px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:6px}
-.reviews{padding:0 16px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.review{background:#fff;padding:14px;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.review b{font-size:15px}
-.review p{font-size:13px;color:#555;margin-top:6px}
-.stars{color:#f9a825;font-size:16px}
-.cart-drawer{position:fixed;right:0;top:0;width:360px;max-width:92vw;height:100%;background:#fff;box-shadow:-5px 0 20px rgba(0,0,0,.2);padding:16px;transform:translateX(100%);transition:.3s;z-index:20;display:flex;flex-direction:column}
-.cart-drawer.open{transform:translateX(0)}
-.cart-drawer h2{display:flex;justify-content:space-between;align-items:center}
-.close{border:0;background:#eee;padding:6px 12px;border-radius:8px;cursor:pointer}
-.cart-items{flex:1;overflow:auto;margin:14px 0;display:flex;flex-direction:column;gap:10px}
-.cart-item{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eee;padding-bottom:10px;font-size:14px}
-.qty button{padding:3px 9px;margin:0 4px;border:1px solid #ddd;background:#fff;border-radius:5px;cursor:pointer}
-.total{font-size:18px;font-weight:bold;display:flex;justify-content:space-between;margin:10px 0}
-.order{background:#25D366;color:#fff;border:0;padding:13px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
-footer{text-align:center;padding:20px;color:#777;font-size:13px}
-@media(max-width:500px){.logo h1{font-size:17px}.hero{height:200px}.hero-text h2{font-size:21px}}
-</style>
-</head>
-<body>
-
-<header>
-  <div class="logo">
-    <img src="logo.jpg" alt="GB Organic Point" onerror="this.src='https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=200'">
-    <div><h1>GB Organic Point</h1><p>100% Pure • Desi • Organic</p></div>
-  </div>
-  <button class="cart-btn" onclick="toggleCart(true)">🛒 Cart (<span id="cartCount">0</span>)</button>
-</header>
-
-<!-- LIVE COVER PHOTO -->
-<div class="hero">
-  <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1200" alt="Gilgit Baltistan Organic">
-  <div class="hero-text">
-    <h2>🌿 Gilgit Baltistan ka Asli Organic</h2>
-    <p>Direct gaon se - Koi milawat nahi, 100% Pure</p>
-  </div>
-</div>
-
-<div class="badges">
-  <span class="badge">✅ 100% Pure</span>
-  <span class="badge">🚚 Cash on Delivery</span>
-  <span class="badge">⭐ 4.9 Rating - 500+ Happy Customers</span>
-  <span class="badge">🏔️ Gilgit Baltistan</span>
-</div>
-
-<div class="search-bar">
-  <input type="text" id="searchInput" placeholder="Search... Ghee, Honey, Badam" oninput="renderProducts()">
-  <select id="categoryFilter" onchange="renderProducts()"><option value="All">All Categories</option></select>
-</div>
-
-<h2 class="section-title">🛍️ Hamare Products</h2>
-<div class="products" id="productGrid"></div>
-
-<!-- HAPPY CUSTOMERS STICKERS -->
-<h2 class="section-title">😍 Happy Customers</h2>
-<div class="reviews">
-  <div class="review"><div class="stars">⭐⭐⭐⭐⭐</div><b>🥇 Ahmed - Karachi</b><p>"Ghee itna asli tha ke ammi ne poocha kahan se liya! Ab har mahine order karta hun."</p></div>
-  <div class="review"><div class="stars">⭐⭐⭐⭐⭐</div><b>💚 Fatima - Lahore</b><p>"Honey 100% pure hai. Bachon ko daily deti hun. Packing bhi bohat achi thi."</p></div>
-  <div class="review"><div class="stars">⭐⭐⭐⭐⭐</div><b>🔥 Bilal - Islamabad</b><p>"Apricot Oil best hai. 2 din me delivery aa gayi. Highly recommended!"</p></div>
-  <div class="review"><div class="stars">⭐⭐⭐⭐⭐</div><b>🏔️ Sara - Gilgit</b><p>"Apne ilaqe ka product dekh ke dil khush ho gaya. Quality me koi compromise nahi."</p></div>
-</div>
-
-<div class="cart-drawer" id="cartDrawer">
-  <h2>Your Cart <button class="close" onclick="toggleCart(false)">✕</button></h2>
-  <div class="cart-items" id="cartItems"></div>
-  <div class="total"><span>Total:</span><span>Rs <span id="cartTotal">0</span></span></div>
-  <button class="order" onclick="orderWhatsApp()">Order on WhatsApp</button>
-</div>
-
-<footer>GB Organic Point • Fresh & Pure Organic Products • Cash on Delivery Available</footer>
-
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GILGIT BALTISTAN ORGANIC POINT - 63 Items</title><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#fff}
+.top{background:#0f2d0f;color:#fff;text-align:center;font-size:11px;padding:9px;letter-spacing:1px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;position:sticky;top:0;background:#fff;z-index:10;border-bottom:1px solid #eee}
+.nav b{font-size:18px;display:flex;align-items:center;gap:8px}.nav b img{width:42px;height:42px;border-radius:50%;border:2px solid #C9A227;object-fit:cover}
+.hero{text-align:center;padding:16px}.hero img{width:150px;height:150px;border-radius:50%;border:4px solid #C9A227;object-fit:cover}.hero h1{font-size:15px;margin-top:10px}.hero p{font-size:11px;color:#666;margin-top:4px}
+.premium{background:linear-gradient(135deg,#0B5D2F,#0E7A3E);color:#fff;margin:10px;border-radius:12px;padding:14px;text-align:center}.premium h2{font-size:14px}.premium p{font-size:12px;margin-top:6px;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}.card{border:1px solid #eee;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 8px #0001}.card.sal{border:2px solid #C9A227;background:#FFFBEB}.card img{width:100%;height:150px;object-fit:cover;display:block;background:#f0f0f0}.in{padding:9px}.in h4{font-size:12px;line-height:1.35;min-height:34px}.pr{font-weight:bold;font-size:13px;margin-top:5px}.pr s{color:#999;font-size:11px}.in button{width:100%;margin-top:7px;background:#0f2d0f;color:#fff;border:0;padding:9px;border-radius:7px;font-weight:bold}
+.footer{background:#0f2d0f;color:#fff;padding:20px;text-align:center;line-height:1.9;font-size:14px}.footer b{color:#d4a017}
+#detail{position:fixed;top:0;left:0;right:0;bottom:0;background:#fff;z-index:99;display:none;overflow:auto;padding-bottom:90px}#detail img.big{width:100%;height:320px;object-fit:cover}
+.dPad{padding:14px}.sizeBox{display:inline-block;border:1px solid #000;padding:9px 14px;margin:4px 4px 0 0}.sizeBox.on{background:#000;color:#fff}.qty{display:flex;border:1px solid #ddd;width:120px;margin-top:10px}.qty button{width:36px;height:38px;background:#fff;border:0;font-size:18px}.qty span{flex:1;text-align:center;line-height:38px;font-weight:bold}
+.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #eee;z-index:100}.bottom button{flex:1;padding:14px;border:0;font-weight:bold}.b1{background:#000;color:#fff}.b2{background:#25D366;color:#fff}
+#cartBox{position:fixed;top:0;right:0;bottom:0;width:92%;max-width:380px;background:#fff;z-index:200;display:none;padding:16px;overflow:auto}
+</style></head><body>
+<div class="top">GET 15% OFF • COD AVAILABLE ALL PAKISTAN • 0343-2444270</div>
+<div class="nav"><b><img src="logo.jpg"> GB ORGANIC</b><span onclick="openCart()">🛍️ <span id="cc">0</span></span></div>
+<div class="hero"><img src="logo.jpg"><h1>GILGIT BALTISTAN ORGANIC POINT</h1><p>63 PREMIUM ITEMS • 100% PURE • SKARDU • GILGIT • HUNZA</p></div>
+<div class="premium"><h2>🏔️ PURE AFTABI SALAJEET — ORIGINAL</h2><p>10GM Rs 1400 • 20GM Rs 2400 • 30GM Rs 3100 • 50GM Rs 5500<br>Lab Tested • Sun Dried • Cash on Delivery</p></div>
+<div class="grid" id="grid"></div>
+<div class="footer"><b>🌿 GILGIT BALTISTAN ORGANIC POINT</b><br>📍 Address 1: Chomic Bazar Skardu Baltistan<br>📍 Address 2: Jamat Khana Road Gilgit<br>📍 Address 3: DHA Phase-1 Karachi<br>📞 WhatsApp / Call: 0343-2444270<br>🚚 Cash on Delivery All Over Pakistan<br><br>⭐⭐⭐⭐⭐ 4.9 Rating • 1200+ Happy Customers</div>
+<div id="detail"><div style="padding:12px;display:flex;justify-content:space-between"><button onclick="closeDetail()" style="background:#eee;border:0;padding:8px 16px;border-radius:20px">← BACK</button><span>⭐ 4.9</span></div><img class="big" id="dimg"><div class="dPad"><div id="dtitle" style="font-size:19px;font-weight:bold"></div><div id="dprice" style="font-weight:bold;margin:8px 0"></div><div id="ddesc" style="font-size:14px;line-height:1.7;color:#333"></div><div style="font-weight:bold;margin-top:14px">Size:</div><div id="dsizes"></div><div style="font-weight:bold;margin-top:10px">Quantity:</div><div class="qty"><button onclick="chQ(-1)">−</button><span id="dqty">1</span><button onclick="chQ(1)">+</button></div></div></div>
+<div class="bottom" id="bottomBar" style="display:none"><button class="b1" onclick="addToCart()">ADD TO CART</button><button class="b2" onclick="buyNow()">ORDER NOW</button></div>
+<div id="cartBox"><h3>Your Cart <button style="float:right" onclick="document.getElementById('cartBox').style.display='none'">✕</button></h3><div id="cartItems" style="margin-top:12px"></div><div id="cartTotal" style="font-weight:bold;margin:12px 0"></div><button style="width:100%;background:#25D366;color:#fff;padding:13px;border:0;border-radius:8px;font-weight:bold" onclick="checkout()">WHATSAPP PE ORDER BHEJO</button></div>
 <script>
-let allProducts = [
-  {id:1, name:"Desi Ghee - Cow (Gaaye ka Ghee)", category:"Ghee", image:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600", urdu:"خالص گائے کا دیسی گھی، گاؤں کے دودھ سے تیار، خوشبو اور ذائقہ بالکل دیسی۔", desc:"Pure Cow Desi Ghee, made from village milk. Best for cooking, paratha & desi dishes.", packPrices:{"500":1800,"1000":3400}, unit:"g"},
-  {id:2, name:"Desi Ghee - Buffalo (Bhains ka Ghee)", category:"Ghee", image:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600", urdu:"بھینس کا گاڑھا دیسی گھی، زیادہ ملائی دار، سردیوں کے لیے بہترین۔", desc:"Thick Buffalo Desi Ghee, extra creamy. Best for winter, halwa & strong desi taste.", packPrices:{"500":1600,"1000":3000}, unit:"g"},
-  {id:3, name:"Pure Honey - Shehad", category:"Honey", image:"https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600", urdu:"پہاڑی علاقے کا خالص شہد، چینی کی ملاوٹ بالکل نہیں۔", desc:"100% Raw Mountain Honey. No sugar added. Best for immunity & daily use.", packPrices:{"500":1500,"1000":2800}, unit:"g"},
-  {id:4, name:"Apricot Oil - Khubani ka Tail", category:"Oils", image:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600", urdu:"خوبانی کی گٹھلی کا تیل، بالوں اور جلد کے لیے بہترین۔", desc:"Cold-pressed Apricot Kernel Oil. Best for hair growth & glowing skin.", packPrices:{"250":1200,"500":2200}, unit:"ml"},
-  {id:5, name:"Badam - Almonds", category:"Dry Fruits", image:"https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=600", urdu:"گلگت کے میٹھے بادام، دماغ اور یادداشت کے لیے بہترین۔", desc:"Sweet Gilgit Almonds. Best for brain, memory & daily energy.", packPrices:{"500":1800,"1000":3400}, unit:"g"},
-  {id:6, name:"Akhrot - Walnuts", category:"Dry Fruits", image:"https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=600", urdu:"دیسی اخروٹ، گری پوری اور تازہ، سردیوں کی سوغات۔", desc:"Fresh Desi Walnuts with full giri. Best winter dry fruit.", packPrices:{"500":1200,"1000":2200}, unit:"g"},
-  {id:7, name:"Khubani - Dried Apricot", category:"Dry Fruits", image:"https://images.unsplash.com/photo-1596591606975-97ee5cef3a1e?w=600", urdu:"دھوپ میں سکھائی ہوئی میٹھی خوبانی، بچوں کا پسندیدہ۔", desc:"Sun-dried Sweet Apricots. Natural sweetness, no chemicals.", packPrices:{"500":1100,"1000":2000}, unit:"g"},
-  {id:8, name:"Shilajit - Salajeet", category:"Herbal", image:"https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?w=600", urdu:"پہاڑوں کا خالص شلاجیت، طاقت اور توانائی کے لیے۔", desc:"Pure Mountain Shilajit. For strength & energy.", packPrices:{"20":2500,"50":5500}, unit:"g"}
+let IMG="products.jpg";
+let pos=["0% 2%","20% 2%","40% 2%","60% 2%","80% 2%","100% 2%","0% 15%","20% 15%","40% 15%","60% 15%","80% 15%","100% 15%","0% 27%","20% 27%","40% 27%","60% 27%","80% 27%","100% 27%","0% 40%","20% 40%","40% 40%","60% 40%","80% 40%","100% 40%","0% 52%","20% 52%","40% 52%","60% 52%","80% 52%","100% 52%","0% 65%","20% 65%","40% 65%","60% 65%","80% 65%","100% 65%","0% 77%","20% 77%","40% 77%","60% 77%","80% 77%","100% 77%","0% 90%","20% 90%","40% 90%","60% 90%","80% 90%","100% 90%","0% 10%","20% 10%","40% 10%","60% 10%","80% 10%","100% 10%","0% 35%","20% 35%","40% 35%","60% 35%","80% 35%","100% 35%","0% 55%","20% 55%","40% 55%"];
+let salP={"10gm":1400,"20gm":2400,"30gm":3100,"50gm":5500};
+let all=[
+{name:"AFTABI SALAJEET 10GM - Original Black Resin",price:1400,old:1800,idx:31,isSal:true,desc:"Pure Aftabi Salajeet Original Black Resin. Skardu Himalaya se. Lab tested."},
+{name:"AFTABI SALAJEET 20GM - Original Black Resin",price:2400,old:3200,idx:31,isSal:true,desc:"Pure Aftabi Salajeet 20GM Best Value."},
+{name:"Turkish Apricot sulfured without seed",price:1200,old:1500,idx:0,desc:"Premium Turkish Apricot sulfured without seed."},
+{name:"Dobble Layer Apricot sulfured",price:1400,old:1700,idx:1,desc:"Double layer apricot premium."},
+{name:"Apricot Oil",price:1800,old:2200,idx:2,desc:"Cold pressed Apricot Oil 250ml."},
+{name:"Apricot Kernel Local",price:900,old:1100,idx:3,desc:"Local Apricot Kernel Hunza."},
+{name:"Walnut with shell Local",price:950,old:1200,idx:4,desc:"Local walnut with shell fresh."},
+{name:"Walnut Oil",price:2200,old:2600,idx:5,desc:"Pure Walnut Oil cold pressed."},
+{name:"Rasins (zerishik)",price:1100,old:1300,idx:6,desc:"Zerishik Rasins sweet."},
+{name:"Mulberry White",price:1000,old:1200,idx:7,desc:"White Mulberry dry sweet."},
+{name:"Almond with shell",price:1600,old:1900,idx:8,desc:"Almond with shell Kagzi."},
+{name:"Almond Oil",price:2000,old:2400,idx:9,desc:"Pure Almond Oil."},
+{name:"Mulberry Black",price:1100,old:1300,idx:10,desc:"Black Mulberry dry."},
+{name:"Kelawo",price:800,old:1000,idx:11,desc:"Kelawo Hunza special."},
+{name:"Russian Olive",price:700,old:900,idx:12,desc:"Russian Olive dry medicinal."},
+{name:"Sebuckthorn Jam",price:850,old:1000,idx:13,desc:"Seabuckthorn Jam vitamin C rich."},
+{name:"Sebuckthorn Diet Jam Sugar Free",price:950,old:1150,idx:14,desc:"Sugar Free Diet Jam."},
+{name:"Sebuckthorn Pulp",price:900,old:1100,idx:15,desc:"Seabuckthorn Pulp pure."},
+{name:"Sebuckthorn Oil 20ml",price:2500,old:3000,idx:16,desc:"Seabuckthorn Oil 20ml premium."},
+{name:"Sebuckthorn Powder",price:1200,old:1400,idx:17,desc:"Seabuckthorn Powder."},
+{name:"Sebuckthorn Dry Berry",price:1500,old:1800,idx:18,desc:"Dry Berry whole."},
+{name:"Sebuckthorn Dry Seed",price:1300,old:1500,idx:19,desc:"Dry Seed for tea."},
+{name:"Cherry Jam",price:800,old:950,idx:20,desc:"Cherry Jam homemade."},
+{name:"Apricot Jam",price:750,old:900,idx:21,desc:"Apricot Jam Hunza."},
+{name:"Mulberry Jam",price:800,old:950,idx:22,desc:"Mulberry Jam."},
+{name:"Quince Jam",price:850,old:1000,idx:23,desc:"Quince Jam special."},
+{name:"Plump Jam",price:800,old:950,idx:24,desc:"Plump Jam."},
+{name:"Apple Jam",price:750,old:900,idx:25,desc:"Apple Jam."},
+{name:"Thymus Serphylum Green Tea (Tumboro)",price:900,old:1100,idx:26,desc:"Tumboro Green Tea high altitude."},
+{name:"Cumin (Local Zera)",price:1800,old:2100,idx:27,desc:"Local Zera Hunza."},
+{name:"Mountain Honey",price:3500,old:4000,idx:28,desc:"Mountain Honey 500g raw."},
+{name:"Buck Wheat Flour",price:1000,old:1200,idx:29,desc:"Buck Wheat Flour gluten free."},
+{name:"Apricot Fruit Bar",price:600,old:750,idx:30,desc:"Apricot Fruit Bar energy."},
+{name:"Shilajit Bar Original",price:3000,old:3500,idx:32,desc:"Shilajit Bar Original pure resin bar."},
+{name:"Walnut Jombo Size",price:1500,old:1800,idx:33,desc:"Jombo Walnut big size."},
+{name:"Walnut Regular size",price:1100,old:1300,idx:34,desc:"Regular Walnut."},
+{name:"Dry Mango",price:1300,old:1500,idx:35,desc:"Dry Mango slices."},
+{name:"Pulm",price:900,old:1100,idx:36,desc:"Pulm dry."},
+{name:"Dry Cherry",price:1600,old:1900,idx:37,desc:"Dry Cherry."},
+{name:"Kevi",price:800,old:1000,idx:38,desc:"Kevi dry fruit."},
+{name:"Khubani Meetha",price:650,old:800,idx:39,desc:"Khubani Meetha sweet."},
+{name:"Khubani Guthli Wala",price:580,old:700,idx:40,desc:"Khubani Guthli Wala."},
+{name:"Kagzi Badam Full Giri",price:2500,old:2900,idx:41,desc:"Kagzi Badam Full Giri premium."},
+{name:"Kagzi Badam 1kg",price:1800,old:2100,idx:42,desc:"Kagzi Badam 1kg pack."},
+{name:"Apricot Kernel Oil",price:1900,old:2200,idx:43,desc:"Apricot Kernel Oil."},
+{name:"Wild Apricot",price:1000,old:1200,idx:44,desc:"Wild Apricot organic."},
+{name:"Pure Honey White",price:4000,old:4500,idx:45,desc:"Pure White Honey rare."},
+{name:"Sebuckthorn Green Tea",price:950,old:1150,idx:46,desc:"Sebuckthorn Green Tea."},
+{name:"Walnut Giri Fresh",price:2000,old:2400,idx:47,desc:"Walnut Giri Fresh 500g."},
+{name:"Desi Ghee - Cow (Gaaye Ka Ghee) 1kg",price:3800,old:4500,idx:48,desc:"Pure Desi Ghee Cow. Skardu se asli ghee. 1kg pack."},
+{name:"Desi Ghee - Yak / Mountain (Pahari Ghee) 1kg",price:4500,old:5200,idx:49,desc:"Pure Yak Mountain Desi Ghee. High altitude original."},
+{name:"Hunza Apricot Dried (Chulli)",price:950,old:1150,idx:50,desc:"Hunza Apricot Dried Chulli original."},
+{name:"Black Cumin Seed (Kala Zera)",price:2200,old:2600,idx:51,desc:"Black Cumin Seed Kala Zera premium."},
+{name:"Apricot Juice Concentrate",price:1100,old:1300,idx:52,desc:"Apricot Juice Concentrate pure."},
+{name:"Mulberry Dried Premium",price:1150,old:1350,idx:53,desc:"Mulberry Dried Premium Hunza."},
+{name:"Walnut Cake / Walnut Halwa",price:1400,old:1700,idx:54,desc:"Walnut Halwa homemade Skardu."},
+{name:"Apricot Halwa",price:1200,old:1450,idx:55,desc:"Apricot Halwa traditional."},
+{name:"Dry Apple Slices",price:1300,old:1550,idx:56,desc:"Dry Apple Slices sweet."},
+{name:"Dry Pear (Nashpati)",price:1250,old:1500,idx:57,desc:"Dry Pear Nashpati Hunza."},
+{name:"Cherry Dried Premium",price:1800,old:2100,idx:58,desc:"Cherry Dried Premium."},
+{name:"Sea Buckthorn Juice",price:1000,old:1200,idx:59,desc:"Sea Buckthorn Juice Vitamin C."},
+{name:"Organic Honey Comb",price:5000,old:5800,idx:60,desc:"Organic Honey Comb pure with comb."},
+{name:"Apricot Seed Powder",price:1050,old:1250,idx:61,desc:"Apricot Seed Powder for health."}
 ];
-let cart = {};
-
-function loadProducts(){
-  const cats = [...new Set(allProducts.map(p=>p.category))];
-  const sel = document.getElementById('categoryFilter');
-  cats.forEach(c=>{ const o=document.createElement('option'); o.value=c; o.textContent=c; sel.appendChild(o); });
-  renderProducts();
-}
-function getPacks(p){ return Object.keys(p.packPrices); }
-function getPrice(p,pack){ return p.packPrices[pack] || 0; }
-
-function renderProducts(){
-  const q = document.getElementById('searchInput').value.toLowerCase();
-  const cat = document.getElementById('categoryFilter').value;
-  const grid = document.getElementById('productGrid');
-  const list = allProducts.filter(p=>{
-    const matchQ = p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.urdu.includes(q);
-    const matchC = cat==='All' || p.category===cat;
-    return matchQ && matchC;
-  });
-  if(!list.length){ grid.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:40px">No product found.</p>'; return; }
-  grid.innerHTML = list.map(p=>{
-    const packs = getPacks(p);
-    const opts = packs.map(pk=>`<option value="${pk}">${pk} ${p.unit} - Rs ${p.packPrices[pk]}</option>`).join('');
-    return `<div class="card"><img src="${p.image}" alt="${p.name}"><div class="card-body"><span class="cat">${p.category}</span><h3>${p.name}</h3><p class="desc">${p.desc}</p><div class="urdu">${p.urdu}</div><div class="price" id="price-${p.id}">Rs ${p.packPrices[packs[0]]}</div><select class="pack" id="pack-${p.id}" onchange="updatePrice(${p.id})">${opts}</select><button class="add" onclick="addToCart(${p.id})">Add to Cart</button></div></div>`;
-  }).join('');
-}
-function updatePrice(id){
-  const p = allProducts.find(x=>x.id==id);
-  const pack = document.getElementById('pack-'+id).value;
-  document.getElementById('price-'+id).textContent = 'Rs ' + getPrice(p,pack);
-}
-function addToCart(id){
-  const pack = document.getElementById('pack-'+id).value;
-  const key = id+'|'+pack;
-  cart[key]=(cart[key]||0)+1; updateCart(); toggleCart(true);
-}
-function changeQty(key,d){ cart[key]=(cart[key]||0)+d; if(cart[key]<=0) delete cart[key]; updateCart(); }
-function updateCart(){
-  let count=0,total=0,html='';
-  for(let key in cart){
-    const [id,pack]=key.split('|');
-    const p=allProducts.find(x=>x.id==id); if(!p) continue;
-    const qty=cart[key]; const price=getPrice(p,pack);
-    count+=qty; total+=price*qty;
-    html+=`<div class="cart-item"><div><b>${p.name}</b><br>${pack} ${p.unit} - Rs ${price} x ${qty}</div><div class="qty"><button onclick="changeQty('${key}',-1)">-</button>${qty}<button onclick="changeQty('${key}',1)">+</button></div></div>`;
-  }
-  document.getElementById('cartCount').textContent=count;
-  document.getElementById('cartTotal').textContent=total;
-  document.getElementById('cartItems').innerHTML=html||'<p>Cart is empty.</p>';
-}
-function toggleCart(open){ document.getElementById('cartDrawer').classList.toggle('open',open); }
-function orderWhatsApp(){
-  if(!Object.keys(cart).length){ alert('Cart is empty!'); return; }
-  let msg='Hello GB Organic Point! I want to order:%0A%0A'; let total=0;
-  for(let key in cart){
-    const [id,pack]=key.split('|');
-    const p=allProducts.find(x=>x.id==id); const qty=cart[key]; const price=getPrice(p,pack);
-    total+=price*qty; msg+=`- ${p.name} (${pack} ${p.unit}) x ${qty} = Rs ${price*qty}%0A`;
-  }
-  msg+=`%0A*Total: Rs ${total}*`;
-  window.open('https://wa.me/923000000000?text='+msg,'_blank');
-}
-loadProducts();
-</script>
-</body>
-</html>
+let cur=null,curSize="500g",curQ=1,cart=[],base=0;
+function render(){document.getElementById("grid").innerHTML=all.map((p,i)=>'<div class="card '+(p.isSal?'sal':'')+'"><img src="'+IMG+'" style="object-position:'+pos[p.idx]+'" onerror="this.style.background=\'#e8f5e9\'"><div class="in"><h4>'+(i+1)+'. '+p.name+'</h4><div class="pr">RS. '+p.price+' <s>RS. '+p.old+'</s></div><button onclick="openP('+i+')">VIEW • ORDER</button></div></div>').join('')}
+function openP(i){cur=all[i];base=cur.price;curSize=cur.isSal?"10gm":"500g";curQ=1;document.getElementById("detail").style.display="block";document.getElementById("bottomBar").style.display="flex";let d=document.getElementById("dimg");d.src=IMG;d.style.objectPosition=pos[cur.idx];document.getElementById("dtitle").innerText=cur.name;document.getElementById("ddesc").innerText=cur.desc+" Delivery all Pakistan COD. 250g / 500g / 1kg available.";let sizes=cur.isSal?["10gm","20gm","30gm","50gm"]:["250g","500g","1kg"];document.getElementById("dsizes").innerHTML=sizes.map(s=>'<span class="sizeBox '+(s===curSize?'on':'')+'" onclick="setS(this,\''+s+'\')">'+s+'</span>').join('');upd();document.getElementById("dqty").innerText="1";window.scrollTo(0,0)}
+function setS(el,s){curSize=s;document.querySelectorAll("#dsizes .sizeBox").forEach(b=>b.classList.remove("on"));el.classList.add("on");upd()}
+function upd(){let tot=cur.isSal?salP[curSize]*curQ:(curSize==="250g"?base*0.5:curSize==="1kg"?base*2:base)*curQ;document.getElementById("dprice").innerText="RS. "+tot+" • "+curSize}
+function chQ(d){curQ+=d;if(curQ<1)curQ=1;document.getElementById("dqty").innerText=curQ;upd()}
+function closeDetail(){document.getElementById("detail").style.display="none";document.getElementById("bottomBar").style.display="none"}
+function addToCart(){let tot=cur.isSal?salP[curSize]*curQ:(curSize==="250g"?base*0.5:curSize==="1kg"?base*2:base)*curQ;cart.push({n:cur.name,s:curSize,q:curQ,total:tot});updCart();closeDetail();document.getElementById("cartBox").style.display="block"}
+function buyNow(){addToCart()}
+function updCart(){document.getElementById("cc").innerText=cart.length;let h="",sum=0;cart.forEach(c=>{sum+=c.total;h+='<div style="border-bottom:1px solid #eee;padding:8px 0"><b>'+c.n+'</b><br><small>'+c.s+' x '+c.q+'</small> - Rs '+c.total+'</div>'});document.getElementById("cartItems").innerHTML=h||"Khali";document.getElementById("cartTotal").innerText="Total: Rs "+sum}
+function openCart(){updCart();document.getElementById("cartBox").style.display="block"}
+function checkout(){if(!cart.length){alert("Pehle ADD TO CART karo");return}let txt="Salam GILGIT BALTISTAN ORGANIC POINT! Order:\n\n";cart.forEach((c,i)=>{txt+=(i+1)+". "+c.n+" - "+c.s+" x "+c.q+" = Rs "+c.total+"\n"});let sum=cart.reduce((a,b)=>a+b.total,0);txt+="\nTOTAL: Rs "+sum+"\n";let url="https://wa.me/923432444270?text="+encodeURIComponent(txt+"\nName:\nAddress:");window.open(url,"_blank")}
+render();
+</script></body></html>
