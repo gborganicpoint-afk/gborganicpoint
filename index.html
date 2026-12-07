@@ -1,22 +1,167 @@
-[
-  {
-    "id": 1,
-    "name": "Himalayan Yak Ghee",
-    "description": "Khalis Himalayan Yak Ghee - Gilgit Baltistan ke unche paharon se. 100% khalis, desi tareeqe se tayyar.",
-    "image": "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600",
-    "packPrices": {
-      "500g": 3800,
-      "1kg": 7500
-    }
-  },
-  {
-    "id": 2,
-    "name": "Himalayan Cow Ghee",
-    "description": "Khalis Himalayan Cow Ghee - Desi gaaye ke doodh se tayyar. Koi milawat nahi, 100% khalis.",
-    "image": "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600",
-    "packPrices": {
-      "500g": 3600,
-      "1kg": 7000
-    }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GB Organic Point - Pure Organic Products</title>
+<link rel="stylesheet" href="style.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f7f7f2;color:#222}
+header{background:#2e7d32;color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff}
+.logo h1{font-size:20px;line-height:1}
+.logo p{font-size:12px;opacity:.9}
+.cart-btn{background:#fff;color:#2e7d32;border:0;padding:9px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+.search-bar{padding:14px 16px;display:flex;gap:10px;flex-wrap:wrap;background:#fff}
+.search-bar input{flex:1;min-width:180px;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:15px}
+.search-bar select{padding:11px;border:1px solid #ddd;border-radius:8px;font-size:15px}
+.products{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08);display:flex;flex-direction:column}
+.card img{width:100%;height:190px;object-fit:cover;background:#eee}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card-body h3{font-size:17px}
+.cat{font-size:12px;color:#2e7d32;font-weight:bold;text-transform:uppercase}
+.desc{font-size:13px;color:#666;flex:1}
+.price{font-size:18px;font-weight:bold;color:#1b5e20}
+.add{background:#2e7d32;color:#fff;border:0;padding:11px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:6px}
+.add:hover{background:#256d28}
+.empty{text-align:center;padding:40px;color:#777;grid-column:1/-1}
+.cart-drawer{position:fixed;right:0;top:0;width:360px;max-width:92vw;height:100%;background:#fff;box-shadow:-5px 0 20px rgba(0,0,0,.2);padding:16px;transform:translateX(100%);transition:.3s;z-index:20;display:flex;flex-direction:column}
+.cart-drawer.open{transform:translateX(0)}
+.cart-drawer h2{display:flex;justify-content:space-between;align-items:center}
+.close{border:0;background:#eee;padding:6px 12px;border-radius:8px;cursor:pointer}
+.cart-items{flex:1;overflow:auto;margin:14px 0;display:flex;flex-direction:column;gap:10px}
+.cart-item{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eee;padding-bottom:10px;font-size:14px}
+.qty button{padding:3px 9px;margin:0 4px;border:1px solid #ddd;background:#fff;border-radius:5px;cursor:pointer}
+.total{font-size:18px;font-weight:bold;display:flex;justify-content:space-between;margin:10px 0}
+.order{background:#25D366;color:#fff;border:0;padding:13px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+footer{text-align:center;padding:20px;color:#777;font-size:13px}
+@media(max-width:500px){.logo h1{font-size:17px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="logo.jpg" alt="GB Organic Point">
+    <div>
+      <h1>GB Organic Point</h1>
+      <p>100% Pure • Desi • Organic</p>
+    </div>
+  </div>
+  <button class="cart-btn" onclick="toggleCart(true)">🛒 Cart (<span id="cartCount">0</span>)</button>
+</header>
+
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="Search product... e.g. Ghee, Honey" oninput="renderProducts()">
+  <select id="categoryFilter" onchange="renderProducts()">
+    <option value="All">All Categories</option>
+  </select>
+</div>
+
+<div class="products" id="productGrid"></div>
+
+<div class="cart-drawer" id="cartDrawer">
+  <h2>Your Cart <button class="close" onclick="toggleCart(false)">✕</button></h2>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="total"><span>Total:</span><span>Rs <span id="cartTotal">0</span></span></div>
+  <button class="order" onclick="orderWhatsApp()">Order on WhatsApp</button>
+</div>
+
+<footer>GB Organic Point • Fresh & Pure Organic Products • Cash on Delivery Available</footer>
+
+<script>
+let allProducts = [];
+let cart = {};
+
+async function loadProducts(){
+  try{
+    const res = await fetch('products.json');
+    allProducts = await res.json();
+  }catch(e){ allProducts = []; }
+  const cats = [...new Set(allProducts.map(p=>p.category).filter(Boolean))];
+  const sel = document.getElementById('categoryFilter');
+  cats.forEach(c=>{
+    const o = document.createElement('option');
+    o.value = c; o.textContent = c; sel.appendChild(o);
+  });
+  renderProducts();
+}
+
+function renderProducts(){
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const cat = document.getElementById('categoryFilter').value;
+  const grid = document.getElementById('productGrid');
+  const list = allProducts.filter(p=>{
+    const matchQ = (p.name||'').toLowerCase().includes(q) || (p.description||'').toLowerCase().includes(q);
+    const matchC = cat==='All' || p.category===cat;
+    return matchQ && matchC;
+  });
+  if(list.length===0){
+    grid.innerHTML = '<p class="empty">No product found.</p>';
+    return;
   }
-]
+  grid.innerHTML = list.map(p=>`
+    <div class="card">
+      <img src="${p.image||'logo.jpg'}" alt="${p.name}" onerror="this.src='logo.jpg'">
+      <div class="card-body">
+        <span class="cat">${p.category||''}</span>
+        <h3>${p.name}</h3>
+        <p class="desc">${p.description||''}</p>
+        <div class="price">Rs ${p.price} <span style="font-size:13px;color:#666;font-weight:normal">/ ${p.unit||''}</span></div>
+        <button class="add" onclick="addToCart(${p.id})">Add to Cart</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addToCart(id){
+  cart[id] = (cart[id]||0)+1;
+  updateCart();
+  toggleCart(true);
+}
+
+function changeQty(id, d){
+  cart[id] = (cart[id]||0)+d;
+  if(cart[id]<=0) delete cart[id];
+  updateCart();
+}
+
+function updateCart(){
+  let count=0, total=0, html='';
+  for(let id in cart){
+    const p = allProducts.find(x=>x.id==id);
+    if(!p) continue;
+    const qty = cart[id];
+    count+=qty; total+=p.price*qty;
+    html+=`<div class="cart-item"><div><b>${p.name}</b><br>Rs ${p.price} x ${qty}</div><div class="qty"><button onclick="changeQty(${p.id},-1)">-</button>${qty}<button onclick="changeQty(${p.id},1)">+</button></div></div>`;
+  }
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = total;
+  document.getElementById('cartItems').innerHTML = html || '<p>Cart is empty.</p>';
+}
+
+function toggleCart(open){
+  document.getElementById('cartDrawer').classList.toggle('open', open);
+}
+
+function orderWhatsApp(){
+  if(Object.keys(cart).length===0){ alert('Cart is empty!'); return; }
+  let msg = 'Hello GB Organic Point! I want to order:%0A%0A';
+  let total=0;
+  for(let id in cart){
+    const p = allProducts.find(x=>x.id==id);
+    const qty = cart[id];
+    total+=p.price*qty;
+    msg += `- ${p.name} x ${qty} = Rs ${p.price*qty}%0A`;
+  }
+  msg += `%0A*Total: Rs ${total}*`;
+  window.open('https://wa.me/923000000000?text='+msg, '_blank');
+}
+
+loadProducts();
+</script>
+</body>
+</html>
