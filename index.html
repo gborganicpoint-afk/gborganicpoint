@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GB Organic Point - Pure Organic Products</title>
-<link rel="stylesheet" href="style.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#f7f7f2;color:#222}
@@ -14,9 +13,17 @@ header{background:#2e7d32;color:#fff;padding:14px 16px;display:flex;align-items:
 .logo h1{font-size:20px;line-height:1}
 .logo p{font-size:12px;opacity:.9}
 .cart-btn{background:#fff;color:#2e7d32;border:0;padding:9px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+.hero{position:relative;height:260px;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero-text{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;padding:30px 16px 16px}
+.hero-text h2{font-size:26px}
+.hero-text p{font-size:14px;margin-top:4px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;background:#fff}
+.badge{background:#e8f5e9;color:#1b5e20;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:bold}
 .search-bar{padding:14px 16px;display:flex;gap:10px;flex-wrap:wrap;background:#fff}
 .search-bar input{flex:1;min-width:180px;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:15px}
 .search-bar select{padding:11px;border:1px solid #ddd;border-radius:8px;font-size:15px}
+.section-title{padding:18px 16px 0;font-size:20px}
 .products{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08);display:flex;flex-direction:column}
 .card img{width:100%;height:190px;object-fit:cover;background:#eee}
@@ -24,10 +31,15 @@ header{background:#2e7d32;color:#fff;padding:14px 16px;display:flex;align-items:
 .card-body h3{font-size:17px}
 .cat{font-size:12px;color:#2e7d32;font-weight:bold;text-transform:uppercase}
 .desc{font-size:13px;color:#666;flex:1}
+.urdu{font-size:13px;color:#444;background:#fff8e1;padding:8px;border-radius:8px}
 .price{font-size:18px;font-weight:bold;color:#1b5e20}
+.pack{padding:9px;border:1px solid #ddd;border-radius:8px;font-size:14px;width:100%}
 .add{background:#2e7d32;color:#fff;border:0;padding:11px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:6px}
-.add:hover{background:#256d28}
-.empty{text-align:center;padding:40px;color:#777;grid-column:1/-1}
+.reviews{padding:0 16px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.review{background:#fff;padding:14px;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.review b{font-size:15px}
+.review p{font-size:13px;color:#555;margin-top:6px}
+.stars{color:#f9a825;font-size:16px}
 .cart-drawer{position:fixed;right:0;top:0;width:360px;max-width:92vw;height:100%;background:#fff;box-shadow:-5px 0 20px rgba(0,0,0,.2);padding:16px;transform:translateX(100%);transition:.3s;z-index:20;display:flex;flex-direction:column}
 .cart-drawer.open{transform:translateX(0)}
 .cart-drawer h2{display:flex;justify-content:space-between;align-items:center}
@@ -38,30 +50,51 @@ header{background:#2e7d32;color:#fff;padding:14px 16px;display:flex;align-items:
 .total{font-size:18px;font-weight:bold;display:flex;justify-content:space-between;margin:10px 0}
 .order{background:#25D366;color:#fff;border:0;padding:13px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
 footer{text-align:center;padding:20px;color:#777;font-size:13px}
-@media(max-width:500px){.logo h1{font-size:17px}}
+@media(max-width:500px){.logo h1{font-size:17px}.hero{height:200px}.hero-text h2{font-size:21px}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="logo">
-    <img src="logo.jpg" alt="GB Organic Point">
-    <div>
-      <h1>GB Organic Point</h1>
-      <p>100% Pure • Desi • Organic</p>
-    </div>
+    <img src="logo.jpg" alt="GB Organic Point" onerror="this.src='https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=200'">
+    <div><h1>GB Organic Point</h1><p>100% Pure • Desi • Organic</p></div>
   </div>
   <button class="cart-btn" onclick="toggleCart(true)">🛒 Cart (<span id="cartCount">0</span>)</button>
 </header>
 
-<div class="search-bar">
-  <input type="text" id="searchInput" placeholder="Search product... e.g. Ghee, Honey" oninput="renderProducts()">
-  <select id="categoryFilter" onchange="renderProducts()">
-    <option value="All">All Categories</option>
-  </select>
+<!-- LIVE COVER PHOTO -->
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1200" alt="Gilgit Baltistan Organic">
+  <div class="hero-text">
+    <h2>🌿 Gilgit Baltistan ka Asli Organic</h2>
+    <p>Direct gaon se - Koi milawat nahi, 100% Pure</p>
+  </div>
 </div>
 
+<div class="badges">
+  <span class="badge">✅ 100% Pure</span>
+  <span class="badge">🚚 Cash on Delivery</span>
+  <span class="badge">⭐ 4.9 Rating - 500+ Happy Customers</span>
+  <span class="badge">🏔️ Gilgit Baltistan</span>
+</div>
+
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="Search... Ghee, Honey, Badam" oninput="renderProducts()">
+  <select id="categoryFilter" onchange="renderProducts()"><option value="All">All Categories</option></select>
+</div>
+
+<h2 class="section-title">🛍️ Hamare Products</h2>
 <div class="products" id="productGrid"></div>
+
+<!-- HAPPY CUSTOMERS STICKERS -->
+<h2 class="section-title">😍 Happy Customers</h2>
+<div class="reviews">
+  <div class="review"><div class="stars">⭐⭐⭐⭐⭐</div><b>🥇 Ahmed - Karachi</b><p>"Ghee itna asli tha ke ammi ne poocha kahan se liya! Ab har mahine order karta hun."</p></div>
+  <div class="review"><div class="stars">⭐⭐⭐⭐⭐</div><b>💚 Fatima - Lahore</b><p>"Honey 100% pure hai. Bachon ko daily deti hun. Packing bhi bohat achi thi."</p></div>
+  <div class="review"><div class="stars">⭐⭐⭐⭐⭐</div><b>🔥 Bilal - Islamabad</b><p>"Apricot Oil best hai. 2 din me delivery aa gayi. Highly recommended!"</p></div>
+  <div class="review"><div class="stars">⭐⭐⭐⭐⭐</div><b>🏔️ Sara - Gilgit</b><p>"Apne ilaqe ka product dekh ke dil khush ho gaya. Quality me koi compromise nahi."</p></div>
+</div>
 
 <div class="cart-drawer" id="cartDrawer">
   <h2>Your Cart <button class="close" onclick="toggleCart(false)">✕</button></h2>
@@ -73,94 +106,79 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px}
 <footer>GB Organic Point • Fresh & Pure Organic Products • Cash on Delivery Available</footer>
 
 <script>
-let allProducts = [];
+let allProducts = [
+  {id:1, name:"Desi Ghee - Cow (Gaaye ka Ghee)", category:"Ghee", image:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600", urdu:"خالص گائے کا دیسی گھی، گاؤں کے دودھ سے تیار، خوشبو اور ذائقہ بالکل دیسی۔", desc:"Pure Cow Desi Ghee, made from village milk. Best for cooking, paratha & desi dishes.", packPrices:{"500":1800,"1000":3400}, unit:"g"},
+  {id:2, name:"Desi Ghee - Buffalo (Bhains ka Ghee)", category:"Ghee", image:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600", urdu:"بھینس کا گاڑھا دیسی گھی، زیادہ ملائی دار، سردیوں کے لیے بہترین۔", desc:"Thick Buffalo Desi Ghee, extra creamy. Best for winter, halwa & strong desi taste.", packPrices:{"500":1600,"1000":3000}, unit:"g"},
+  {id:3, name:"Pure Honey - Shehad", category:"Honey", image:"https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600", urdu:"پہاڑی علاقے کا خالص شہد، چینی کی ملاوٹ بالکل نہیں۔", desc:"100% Raw Mountain Honey. No sugar added. Best for immunity & daily use.", packPrices:{"500":1500,"1000":2800}, unit:"g"},
+  {id:4, name:"Apricot Oil - Khubani ka Tail", category:"Oils", image:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600", urdu:"خوبانی کی گٹھلی کا تیل، بالوں اور جلد کے لیے بہترین۔", desc:"Cold-pressed Apricot Kernel Oil. Best for hair growth & glowing skin.", packPrices:{"250":1200,"500":2200}, unit:"ml"},
+  {id:5, name:"Badam - Almonds", category:"Dry Fruits", image:"https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=600", urdu:"گلگت کے میٹھے بادام، دماغ اور یادداشت کے لیے بہترین۔", desc:"Sweet Gilgit Almonds. Best for brain, memory & daily energy.", packPrices:{"500":1800,"1000":3400}, unit:"g"},
+  {id:6, name:"Akhrot - Walnuts", category:"Dry Fruits", image:"https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=600", urdu:"دیسی اخروٹ، گری پوری اور تازہ، سردیوں کی سوغات۔", desc:"Fresh Desi Walnuts with full giri. Best winter dry fruit.", packPrices:{"500":1200,"1000":2200}, unit:"g"},
+  {id:7, name:"Khubani - Dried Apricot", category:"Dry Fruits", image:"https://images.unsplash.com/photo-1596591606975-97ee5cef3a1e?w=600", urdu:"دھوپ میں سکھائی ہوئی میٹھی خوبانی، بچوں کا پسندیدہ۔", desc:"Sun-dried Sweet Apricots. Natural sweetness, no chemicals.", packPrices:{"500":1100,"1000":2000}, unit:"g"},
+  {id:8, name:"Shilajit - Salajeet", category:"Herbal", image:"https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?w=600", urdu:"پہاڑوں کا خالص شلاجیت، طاقت اور توانائی کے لیے۔", desc:"Pure Mountain Shilajit. For strength & energy.", packPrices:{"20":2500,"50":5500}, unit:"g"}
+];
 let cart = {};
 
-async function loadProducts(){
-  try{
-    const res = await fetch('products.json');
-    allProducts = await res.json();
-  }catch(e){ allProducts = []; }
-  const cats = [...new Set(allProducts.map(p=>p.category).filter(Boolean))];
+function loadProducts(){
+  const cats = [...new Set(allProducts.map(p=>p.category))];
   const sel = document.getElementById('categoryFilter');
-  cats.forEach(c=>{
-    const o = document.createElement('option');
-    o.value = c; o.textContent = c; sel.appendChild(o);
-  });
+  cats.forEach(c=>{ const o=document.createElement('option'); o.value=c; o.textContent=c; sel.appendChild(o); });
   renderProducts();
 }
+function getPacks(p){ return Object.keys(p.packPrices); }
+function getPrice(p,pack){ return p.packPrices[pack] || 0; }
 
 function renderProducts(){
   const q = document.getElementById('searchInput').value.toLowerCase();
   const cat = document.getElementById('categoryFilter').value;
   const grid = document.getElementById('productGrid');
   const list = allProducts.filter(p=>{
-    const matchQ = (p.name||'').toLowerCase().includes(q) || (p.description||'').toLowerCase().includes(q);
+    const matchQ = p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.urdu.includes(q);
     const matchC = cat==='All' || p.category===cat;
     return matchQ && matchC;
   });
-  if(list.length===0){
-    grid.innerHTML = '<p class="empty">No product found.</p>';
-    return;
-  }
-  grid.innerHTML = list.map(p=>`
-    <div class="card">
-      <img src="${p.image||'logo.jpg'}" alt="${p.name}" onerror="this.src='logo.jpg'">
-      <div class="card-body">
-        <span class="cat">${p.category||''}</span>
-        <h3>${p.name}</h3>
-        <p class="desc">${p.description||''}</p>
-        <div class="price">Rs ${p.price} <span style="font-size:13px;color:#666;font-weight:normal">/ ${p.unit||''}</span></div>
-        <button class="add" onclick="addToCart(${p.id})">Add to Cart</button>
-      </div>
-    </div>
-  `).join('');
+  if(!list.length){ grid.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:40px">No product found.</p>'; return; }
+  grid.innerHTML = list.map(p=>{
+    const packs = getPacks(p);
+    const opts = packs.map(pk=>`<option value="${pk}">${pk} ${p.unit} - Rs ${p.packPrices[pk]}</option>`).join('');
+    return `<div class="card"><img src="${p.image}" alt="${p.name}"><div class="card-body"><span class="cat">${p.category}</span><h3>${p.name}</h3><p class="desc">${p.desc}</p><div class="urdu">${p.urdu}</div><div class="price" id="price-${p.id}">Rs ${p.packPrices[packs[0]]}</div><select class="pack" id="pack-${p.id}" onchange="updatePrice(${p.id})">${opts}</select><button class="add" onclick="addToCart(${p.id})">Add to Cart</button></div></div>`;
+  }).join('');
 }
-
+function updatePrice(id){
+  const p = allProducts.find(x=>x.id==id);
+  const pack = document.getElementById('pack-'+id).value;
+  document.getElementById('price-'+id).textContent = 'Rs ' + getPrice(p,pack);
+}
 function addToCart(id){
-  cart[id] = (cart[id]||0)+1;
-  updateCart();
-  toggleCart(true);
+  const pack = document.getElementById('pack-'+id).value;
+  const key = id+'|'+pack;
+  cart[key]=(cart[key]||0)+1; updateCart(); toggleCart(true);
 }
-
-function changeQty(id, d){
-  cart[id] = (cart[id]||0)+d;
-  if(cart[id]<=0) delete cart[id];
-  updateCart();
-}
-
+function changeQty(key,d){ cart[key]=(cart[key]||0)+d; if(cart[key]<=0) delete cart[key]; updateCart(); }
 function updateCart(){
-  let count=0, total=0, html='';
-  for(let id in cart){
-    const p = allProducts.find(x=>x.id==id);
-    if(!p) continue;
-    const qty = cart[id];
-    count+=qty; total+=p.price*qty;
-    html+=`<div class="cart-item"><div><b>${p.name}</b><br>Rs ${p.price} x ${qty}</div><div class="qty"><button onclick="changeQty(${p.id},-1)">-</button>${qty}<button onclick="changeQty(${p.id},1)">+</button></div></div>`;
+  let count=0,total=0,html='';
+  for(let key in cart){
+    const [id,pack]=key.split('|');
+    const p=allProducts.find(x=>x.id==id); if(!p) continue;
+    const qty=cart[key]; const price=getPrice(p,pack);
+    count+=qty; total+=price*qty;
+    html+=`<div class="cart-item"><div><b>${p.name}</b><br>${pack} ${p.unit} - Rs ${price} x ${qty}</div><div class="qty"><button onclick="changeQty('${key}',-1)">-</button>${qty}<button onclick="changeQty('${key}',1)">+</button></div></div>`;
   }
-  document.getElementById('cartCount').textContent = count;
-  document.getElementById('cartTotal').textContent = total;
-  document.getElementById('cartItems').innerHTML = html || '<p>Cart is empty.</p>';
+  document.getElementById('cartCount').textContent=count;
+  document.getElementById('cartTotal').textContent=total;
+  document.getElementById('cartItems').innerHTML=html||'<p>Cart is empty.</p>';
 }
-
-function toggleCart(open){
-  document.getElementById('cartDrawer').classList.toggle('open', open);
-}
-
+function toggleCart(open){ document.getElementById('cartDrawer').classList.toggle('open',open); }
 function orderWhatsApp(){
-  if(Object.keys(cart).length===0){ alert('Cart is empty!'); return; }
-  let msg = 'Hello GB Organic Point! I want to order:%0A%0A';
-  let total=0;
-  for(let id in cart){
-    const p = allProducts.find(x=>x.id==id);
-    const qty = cart[id];
-    total+=p.price*qty;
-    msg += `- ${p.name} x ${qty} = Rs ${p.price*qty}%0A`;
+  if(!Object.keys(cart).length){ alert('Cart is empty!'); return; }
+  let msg='Hello GB Organic Point! I want to order:%0A%0A'; let total=0;
+  for(let key in cart){
+    const [id,pack]=key.split('|');
+    const p=allProducts.find(x=>x.id==id); const qty=cart[key]; const price=getPrice(p,pack);
+    total+=price*qty; msg+=`- ${p.name} (${pack} ${p.unit}) x ${qty} = Rs ${price*qty}%0A`;
   }
-  msg += `%0A*Total: Rs ${total}*`;
-  window.open('https://wa.me/923000000000?text='+msg, '_blank');
+  msg+=`%0A*Total: Rs ${total}*`;
+  window.open('https://wa.me/923000000000?text='+msg,'_blank');
 }
-
 loadProducts();
 </script>
 </body>
